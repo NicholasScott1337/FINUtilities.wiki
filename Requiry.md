@@ -9,7 +9,7 @@ filesystem.mount("/dev/"..filesystem.childs("/dev")[1], "/dev/a") -- Mount the f
 ```
 
 ## Import
-This will check if the file exists and if it doesn't it will create it after pulling from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua):
+This will pull the script from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) if it doesn't exist and then execute it:
 ```lua
 if (not filesystem.isFile("/dev/a/require.lua")) then
   local request = computer.getPCIDevices(findClass("FINInternetCard"))[1]:request("https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua", "GET", "")
@@ -24,7 +24,7 @@ Alternatively you can just copy the 2 functions from the raw link above and past
 ⚠️*Within* the **source script** you only have access to `require(string[, bool])`⚠️
 
 ## Injected Global Variables
-After using `require('somelib.lua')` inside our **source-script** `somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
+After using `require('/dev/a/somelib.lua')` inside our **source-script** `/dev/a/somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
 
 ### require(string[, bool])
 > Require files from the virtual hard drives with **Injected Global Variables**.  
