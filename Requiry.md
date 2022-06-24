@@ -9,7 +9,7 @@ filesystem.mount("/dev/"..filesystem.childs("/dev")[1], "/dev/a") -- Mount the f
 ```
 
 ## Import
-This will pull the script from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) if it doesn't exist and then execute it:
+This will pull the script from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) if it doesn't exist on the hard drive and then execute it:
 ```lua
 if (not filesystem.isFile("/dev/a/require.lua")) then
   local request = computer.getPCIDevices(findClass("FINInternetCard"))[1]:request("https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua", "GET", "")
