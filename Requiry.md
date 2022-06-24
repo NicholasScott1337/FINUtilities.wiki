@@ -11,7 +11,7 @@ filesystem.mount("/dev/"..filesystem.childs("/dev")[1], "/dev/a") -- Mount the f
 ## Import
 This will check if the file exists and if it doesn't it will create it after pulling from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua):
 ```lua
-if (not filesystem.isDir("/dev/a/require.lua")) then
+if (not filesystem.isFile("/dev/a/require.lua")) then
   local request = computer.getPCIDevices(findClass("FINInternetCard"))[1]:request("https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua", "GET", "")
   local f = filesystem.open("/dev/a/require.lua", "w")
   f:write(table.pack(request:await())[2]) f:close()
