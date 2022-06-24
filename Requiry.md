@@ -37,8 +37,8 @@ After using `require('somelib.lua')` inside our **source-script** `somelib.lua` 
 > [bool] Should we catch any errors the file throws or let you catch it. Default: false  
 > **Returns whatever script returns.**
 
-### [string] FILE 
+### string FILE 
 >  A Global variable containing the path to the current file.
 
-### [string] DIR
+### string DIR
 > A Global variable containing the working directory. This is usually the directory containing **FILE** but when using **include** it points to the calling files directory.
