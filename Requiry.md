@@ -21,21 +21,28 @@ filesystem.doFile("/dev/a/require.lua")
 ```
 Alternatively you can just copy the 2 functions from the raw link above and paste them at the top of your script.
 
-⚠️*Within* the **source script** you only have access to `require(string[, bool])`⚠️
+⚠️*Within* the **source script** you only have access to `require(string[, bool])` and `import(string, string[, bool, bool])`⚠️
 
 # Injected Global Variables
 After using `require('/dev/a/somelib.lua')` `/dev/a/somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
 
 ### require(string[, bool])
 > Require files from the virtual hard drives with **Injected Global Variables**.  
-> [string] Path to the file you want to require. Absolute or Relative to current file.  
-> [bool] Should we catch any errors the file throws or let you catch it. Default: false  
-> **Returns whatever file returns.**
+> [string] Path | Path to the file you want to require. Absolute in source script, absolute or relative elsewhere.  
+> [bool:false] PCall | Should we catch any errors the file throws or let you catch it. Default: false  
+> **Returns whatever file returns.**   
+
+### import(string, string[, bool, bool])
+> Requires file from the virtual hard drive OR downloads and saves it if it doesn't exist.
+> [string] Path | Path to the file you want to require. Absolute in source script, absolute or relative elsewhere.  
+> [string] URL | URL of where the file is stored and can be retrieved with a "GET" request.  
+> [bool:false] FORCE | Force redownload of script from URL instead of checking hard drive. Default false  
+> [bool:false] PCall | Should we catch any errors the file throws or let you catch it. Default false  
 
 ### include(string[, bool])
 > Include strings containing a lua script with **Injected Global Variables**.  
-> [string] A script contained within a string, f.e. a console entry.  
-> [bool] Should we catch any errors the file throws or let you catch it. Default: false  
+> [string]     Script | A script contained within a string, f.e. a console entry.  
+> [bool:false] PCall  | Should we catch any errors the file throws or let you catch it. Default: false  
 > **Returns whatever script returns.**
 
 ### string FILE 
