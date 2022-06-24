@@ -12,7 +12,7 @@ Alternatively you can just copy the 2 functions from the raw link above and past
 
 This will be referred to as the **source-script** going forward; It's important to note the difference from the **source-script** and any scripts ran using `require` as the **source-script** has less functionality.
 
-*Within* the **source-script** you only have access to `require(string[, bool])`
+⚠️*Within* the **source-script** you only have access to `require(string[, bool])`⚠️
 
 ## Init Filesystem
 After installing [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) we should initialize our filesystem in our **source-script** so we can require a script from the hard-drive.
