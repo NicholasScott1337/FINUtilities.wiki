@@ -23,8 +23,8 @@ Alternatively you can just copy the 2 functions from the raw link above and past
 
 ⚠️*Within* the **source script** you only have access to `require(string[, bool])`⚠️
 
-## Injected Global Variables
-After using `require('/dev/a/somelib.lua')` inside our **source-script** `/dev/a/somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
+# Injected Global Variables
+After using `require('/dev/a/somelib.lua')` `/dev/a/somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
 
 ### require(string[, bool])
 > Require files from the virtual hard drives with **Injected Global Variables**.  
@@ -42,4 +42,29 @@ After using `require('/dev/a/somelib.lua')` inside our **source-script** `/dev/a
 >  A Global variable containing the path to the current file.
 
 ### string DIR
-> A Global variable containing the working directory. This is usually the directory containing **FILE** but when using **include** it points to the calling files directory.
+> A Global variable containing the working directory. This is usually the directory containing **FILE** but when using **include** it points to the calling files directory.  
+
+
+# How It Works
+A brief overview of how it works behind the scenes.  
+
+When a file is required from the **Source Script** `require("/dev/a/somelib.lua")` it will **almost** always be an absolute path as the script won't have any context as to where the **Source Script** is in the filesystem but any file ran w/ `require` can use relative paths. The file contents will be read by using seek to determine the size.
+```lua
+local file = filesystem.open(fileName, "r")
+local size = file:seek("end") file:seek("set")
+local contents = file:read(size) file:close()
+```
+The contents are then "compiled" with `load(string, NameInErrorInsteadOfString, nil, Custom_ENV)` and a custom _ENV is given to the load that has a metatable = `{__index = _G}` so it will prioritize the functions in custom _ENV before checking the real global table. This custom global table is created for every file and contains a custom `require()` and `include()` that contains the filename. 
+```lua
+local GlobalPassthrough = {require = function() .. end, include = function() .. end, FILE = ..,  DIR = ..}
+setmetatable(GlobalPassthrough, {__index = _G})
+local func = load(contents, fileName, nil, GlobalPassthrough)
+```
+If it is flagged as PCall then we will use `pcall` otherwise we just run it.
+```lua
+if (PCall) then
+  return pcall(func)
+else
+  return func()
+end
+```  
