@@ -1,27 +1,28 @@
 # Getting Started
 Requiry is a simple solution to using `require` in FicsIt-Networks that propagates itself down the chain of files to provide absolute or relative `require` functionality as expected. It originally started as a part of a larger BOOT system but I figured it was handy enough to drop into any starter script. 
 
-## Import
-If you don't mind the small delay on start I recommend installing an Internet Card and pulling the 2 functions from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) like follows:
-```lua
-local ic = computer.getPCIDevices(findClass("FINInternetCard"))[1]
-local request = ic:request("https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua", "GET", "")
-load(table.pack(request:await())[2])()
-```
-Alternatively you can just copy the 2 functions from the raw link above and paste them at the top of your script.
-
-This will be referred to as the **source-script** going forward; It's important to note the difference from the **source-script** and any scripts ran using `require` as the **source-script** has less functionality.
-
-⚠️*Within* the **source-script** you only have access to `require(string[, bool])`⚠️
-
 ## Init Filesystem
-After installing [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua) we should initialize our filesystem in our **source-script** so we can require a script from the hard-drive.
+First we should initialize our filesystem in our eeprom so we can do hard drive stuff.
 ```lua
 filesystem.initFileSystem("/dev") -- Init as /dev/
 filesystem.mount("/dev/"..filesystem.childs("/dev")[1], "/dev/a") -- Mount the first hard drive to /dev/a/
--- Assuming there is a file at '/dev/a/libs/graphics.lua'
-require("/dev/a/libs/graphics.lua")
 ```
+
+## Import
+This will check if the file exists and if it doesn't it will create it after pulling from the raw link [/main/requiry.lua](https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua):
+```lua
+if (not filesystem.isDir("/dev/a/require.lua")) then
+  local request = computer.getPCIDevices(findClass("FINInternetCard"))[1]:request("https://raw.githubusercontent.com/NicholasScott1337/FINUtilities/main/requiry.lua", "GET", "")
+  local f = filesystem.open("/dev/a/require.lua", "w")
+  f:write(table.pack(request:await())[2]) f:close()
+end
+
+filesystem.doFile("/dev/a/require.lua")
+```
+Alternatively you can just copy the 2 functions from the raw link above and paste them at the top of your script.
+
+⚠️*Within* the **source script** you only have access to `require(string[, bool])`⚠️
+
 ## Injected Global Variables
 After using `require('somelib.lua')` inside our **source-script** `somelib.lua` will have the following global functions and variables injected into it's environment, congratulations!
 
