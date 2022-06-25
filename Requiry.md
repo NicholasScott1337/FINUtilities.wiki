@@ -33,7 +33,7 @@ After using `require('/dev/a/somelib.lua')` `/dev/a/somelib.lua` will have the f
 > **Returns whatever file returns.**   
 
 ### import(string, string[, bool, bool])
-> Requires file from the virtual hard drive OR downloads and saves it if it doesn't exist.
+> Requires file from the virtual hard drive with **Injected Global Variables** OR downloads and saves it if it doesn't exist.  
 > [string] Path | Path to the file you want to require. Absolute in source script, absolute or relative elsewhere.  
 > [string] URL | URL of where the file is stored and can be retrieved with a "GET" request.  
 > [bool:false] FORCE | Force redownload of script from URL instead of checking hard drive. Default false  
