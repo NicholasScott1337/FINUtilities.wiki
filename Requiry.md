@@ -1,5 +1,5 @@
 # Getting Started
-Requiry is a simple solution to using `require` in FicsIt-Networks that propagates itself down the chain of files to provide absolute or relative `require` functionality as expected. It originally started as a part of a larger BOOT system but I figured it was handy enough to drop into any starter script. 
+Requiry is a simple solution to using `require` in FicsIt-Networks that propagates itself down the chain of files to provide absolute or relative `require` functionality. It originally started as a part of a larger BOOT system but I figured it was handy enough to drop into any starter script. 
 
 ## Init Filesystem
 First we should initialize our filesystem in our eeprom so we can do hard drive stuff.
