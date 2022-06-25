@@ -61,7 +61,7 @@ local file = filesystem.open(fileName, "r")
 local size = file:seek("end") file:seek("set")
 local contents = file:read(size) file:close()
 ```
-The contents are then "compiled" with `load(string, NameInErrorInsteadOfString, nil, Custom_ENV)` and a custom _ENV is given to the load that has a metatable = `{__index = _G}` so it will prioritize the functions in custom _ENV before checking the real global table. This custom global table is created for every file and contains a custom `require()` and `include()` that contains the filename. 
+The contents are then "compiled" with `load(string, NameInErrorInsteadOfString, nil, Custom_ENV)` and a custom _ENV is given to the load that has a metatable = `{__index = _G}` so it will prioritize the functions in custom _ENV before checking the real global table. This custom global table is created for every file and contains custom functions. 
 ```lua
 local GlobalPassthrough = {require = function() .. end, include = function() .. end, FILE = ..,  DIR = ..}
 setmetatable(GlobalPassthrough, {__index = _G})
